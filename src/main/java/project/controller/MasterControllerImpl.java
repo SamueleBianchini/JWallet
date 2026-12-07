@@ -104,7 +104,7 @@ public class MasterControllerImpl implements MasterControllerInterface {
             "132",
             "12345"
         );
-        final BankAccountView view = new BankAccountView(this, bankAccount);
+        final BankAccountView view = new BankAccountView(this, new BankAccountControllerImpl(bankAccount));
         view.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         view.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
         view.setLocationRelativeTo(null);

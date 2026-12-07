@@ -29,10 +29,8 @@ import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 
 import project.controller.BankAccountControllerInterface;
-import project.model.BankAccountInterface;
 import project.model.Transaction;
 import project.model.card.PrepaidCard;
-import project.controller.BankAccountControllerImpl;
 import project.controller.MasterControllerInterface;
 import project.utility.InputValidator;
 import project.utility.DialogUtils;
@@ -121,15 +119,18 @@ public final class BankAccountView extends JFrame {
      * This method is the constructor for the BankAccountView.
      * 
      * @param masterController the masterController this class will use.
-     * @param bankAccount the bankAccount this class will control.
+     * @param bankAccountController the bankAccountController this class will use.
      */
-    public BankAccountView(final MasterControllerInterface masterController, final BankAccountInterface bankAccount) {
+    public BankAccountView(
+        final MasterControllerInterface masterController,
+        final BankAccountControllerInterface bankAccountController
+    ) {
         super();
 
         /* Input validation */
 
         InputValidator.checkArgument(masterController, p -> true, "Master controller");
-        InputValidator.checkArgument(bankAccount, p -> true, "Bank account");
+        InputValidator.checkArgument(bankAccountController, p -> true, "Bank account controller");
 
         /* Actual constructor (panel creation section) */
 
@@ -158,7 +159,7 @@ public final class BankAccountView extends JFrame {
 
         /* Actual constructor (inizialitation section) */
 
-        this.bankAccountController = new BankAccountControllerImpl(bankAccount);
+        this.bankAccountController = bankAccountController;
         this.masterController = masterController;
 
         this.balanceLabel = new JLabel(this.bankAccountController.getBalance().toString().concat(" €"));
