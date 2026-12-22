@@ -53,6 +53,10 @@ public final class BankAccountView extends JFrame {
     private static final String CHART = "CHART";
     private static final int TRANSACTION_DIALOG_LAST_ROW = 5;
 
+    private static final int BACKGROUND_RED = 135;
+    private static final int BACKGROUND_GREEN = 200;
+    private static final int BACKGROUND_BLUE = 85;
+
     private static final int SIDE_MENU_BUTTONS_WIDTH = 180;
     private static final int SIDE_MENU_BUTTONS_HEIGHT = 50;
     private static final int SIDE_MENU_BUTTONS_DISTANCE = 15;
@@ -63,9 +67,6 @@ public final class BankAccountView extends JFrame {
     private static final int MAIN_MENU_VERTICAL_GAP = 20;
     private static final int MAIN_MENU_VERTICAL_BORDER = 25;
     private static final int MAIN_MENU_HORIZONTAL_BORDER = 30;
-    private static final int MAIN_MENU_RED = 245;
-    private static final int MAIN_MENU_GREEN = 247;
-    private static final int MAIN_MENU_BLUE = 250;
 
     private static final int INFO_PANEL_VERTICAL_BORDER = 20;
     private static final int INFO_PANEL_HORIZONTAL_BORDER = 25;
@@ -209,7 +210,7 @@ public final class BankAccountView extends JFrame {
             this.goToCardsButton)) {
 
             button.setMaximumSize(buttonSize);
-
+            button.setBackground(new Color(BACKGROUND_RED, BACKGROUND_GREEN, BACKGROUND_BLUE));
             this.sideMenu.add(button);
             this.sideMenu.add(Box.createVerticalStrut(SIDE_MENU_BUTTONS_DISTANCE));
         }
@@ -226,7 +227,6 @@ public final class BankAccountView extends JFrame {
             MAIN_MENU_VERTICAL_BORDER,
             MAIN_MENU_HORIZONTAL_BORDER
         ));
-        this.mainMenu.setBackground(new Color(MAIN_MENU_RED, MAIN_MENU_GREEN, MAIN_MENU_BLUE));
     }
 
     /**
@@ -240,18 +240,18 @@ public final class BankAccountView extends JFrame {
             INFO_PANEL_VERTICAL_BORDER,
             INFO_PANEL_HORIZONTAL_BORDER
         ));
-        this.infoPanel.setBackground(Color.WHITE);
+        this.infoPanel.setBackground(new Color(BACKGROUND_RED, BACKGROUND_GREEN, BACKGROUND_BLUE));
 
-        final JLabel balanceTitle = new JLabel("Current balance");
+        final JLabel balanceTitle = new JLabel("Current balance :");
         balanceTitle.setFont(new Font(FONT, Font.PLAIN, INFO_PANEL_FONT_TITLE_SIZE));
-        balanceTitle.setForeground(Color.GRAY);
+        balanceTitle.setForeground(Color.BLACK);
 
         balanceLabel.setFont(new Font(FONT, Font.BOLD, INFO_PANEL_FONT_NUMBER_SIZE));
         balanceLabel.setForeground(Color.BLACK);
 
         final JLabel ibanLabel = new JLabel(this.bankAccountController.getIban());
         ibanLabel.setFont(new Font(FONT, Font.PLAIN, INFO_PANEL_FONT_TITLE_SIZE));
-        ibanLabel.setForeground(Color.GRAY);
+        ibanLabel.setForeground(Color.BLACK);
 
         this.infoPanel.add(balanceTitle);
         this.infoPanel.add(Box.createVerticalStrut(INFO_PANEL_TITLE_SPACING));
@@ -287,8 +287,8 @@ public final class BankAccountView extends JFrame {
             this.prepaidChargeButton
         )) {
             button.setFont(new Font(FONT, Font.BOLD, BUTTONS_PANEL_FONT_SIZE));
-            button.setForeground(Color.WHITE);
-            button.setBackground(Color.GRAY);
+            button.setForeground(Color.BLACK);
+            button.setBackground(new Color(BACKGROUND_RED, BACKGROUND_GREEN, BACKGROUND_BLUE));
             button.setFocusPainted(false);
             button.setBorderPainted(false);
             button.setOpaque(true);
@@ -323,8 +323,10 @@ public final class BankAccountView extends JFrame {
 
         this.transactionsFilterButton.setText("Filter");
         this.transactionsFilterButton.addActionListener(p -> this.showTransactionsFilterDialog());
+        transactionsFilterButton.setBackground(new Color(BACKGROUND_RED, BACKGROUND_GREEN, BACKGROUND_BLUE));
         this.transactionsSwitchButton.setText("Show chart");
         this.transactionsSwitchButton.addActionListener(p -> this.switchTransactionsView());
+        transactionsSwitchButton.setBackground(new Color(BACKGROUND_RED, BACKGROUND_GREEN, BACKGROUND_BLUE));
 
         final JPanel headerButtons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         headerButtons.add(this.transactionsFilterButton);
