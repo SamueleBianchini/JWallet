@@ -2,8 +2,8 @@ package project;
 
 import javax.swing.SwingUtilities;
 
-import project.controller.MasterControllerImpl;
-import project.controller.MasterControllerInterface;
+import project.controller.LoginControllerInterface;
+import project.controller.LoginControllerImpl;
 import project.view.LoginView;
 
 /**
@@ -27,8 +27,8 @@ public final class Main {
      */
     public static void main(final String[] args) {
         SwingUtilities.invokeLater(() -> {
-            final MasterControllerInterface master = new MasterControllerImpl();
-            new LoginView(master).setVisible(true);
+            final LoginControllerInterface controller = new LoginControllerImpl("user", "password");
+            new LoginView(controller).setVisible(true);
         });
     }
 }

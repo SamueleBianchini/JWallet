@@ -6,7 +6,6 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Optional;
 
-import project.model.BankAccountInterface;
 import project.model.Transaction;
 import project.model.card.CreditCard;
 import project.utility.DialogUtils;
@@ -18,20 +17,15 @@ import project.utility.InputValidator;
 public final class CreditCardControllerImpl implements CreditCardControllerInterface {
 
     private final CreditCard card;
-    /** The account that pays the card at the end of the month. */
-    private final BankAccountInterface bankAccount;
 
     /**
      * Creates the controller.
      *
      * @param card the credit card to control.
-     * @param bankAccount the bank account that pays the card at the end of the month.
      */
-    public CreditCardControllerImpl(final CreditCard card, final BankAccountInterface bankAccount) {
+    public CreditCardControllerImpl(final CreditCard card) {
         InputValidator.checkArgument(card, p -> true, "Credit card");
-        InputValidator.checkArgument(bankAccount, p -> true, "Bank account");
         this.card = card;
-        this.bankAccount = bankAccount;
     }
 
     @Override
@@ -69,18 +63,18 @@ public final class CreditCardControllerImpl implements CreditCardControllerInter
 
     @Override
     public void endMonth(final String date) {
+        /* The part of this method which involves the bankAccount is not supposed to be here but inside the masterController
         final LocalDate parsedDate = parseDate(date);
         final BigDecimal due = card.getAmountDue();
         if (due.signum() == 0) {
             throw new IllegalArgumentException("There is nothing to pay");
         }
-        /* check the account has the money, clear the card debt, take the money from the account */
         if (!bankAccount.preAuthorize(due)) {
             throw new IllegalArgumentException("Not enough balance on the bank account");
         }
         card.endMonth(parsedDate, bankAccount.getIban());
         bankAccount.executeTransaction(new Transaction(
-            due, BigDecimal.ZERO, false, parsedDate, "Credit card monthly payment", card.getCardNumber()));
+            due, BigDecimal.ZERO, false, parsedDate, "Credit card monthly payment", card.getCardNumber()));*/
     }
 
     @Override

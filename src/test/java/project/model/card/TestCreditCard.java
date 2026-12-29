@@ -93,9 +93,9 @@ class TestCreditCard {
         assertEquals(new BigDecimal("34.16"), halfRate.getAmountDue());
     }
 
-    /**
+    /*
+     * This test is not supposed to be here but on the test for the masterController
      * Closing the month saves the payment and sets the debt to zero.
-     */
     @Test
     void testEndMonth() {
         card.endMonth(DataUtility.DATE, DataUtility.IBAN);
@@ -113,12 +113,25 @@ class TestCreditCard {
         assertEquals(DataUtility.IBAN, settlement.otherParty());
         assertThrows(IllegalArgumentException.class, () -> card.endMonth(null, DataUtility.IBAN));
         assertThrows(IllegalArgumentException.class, () -> card.endMonth(DataUtility.DATE, DataUtility.BLANK));
-    }
+    }*/
 
+    /**
+     * This method is used by the other tests to simplify the operation of creating a new card.
+     * 
+     * @param expiry the expiry date.
+     * @param rate the interest rate.
+     * 
+     * @return the newly created card
+     */
     private CreditCard newCard(final LocalDate expiry, final BigDecimal rate) {
         return new CreditCard(DataUtility.CARD_NUMBER, DataUtility.NAME, expiry, DataUtility.CVV, DataUtility.PIN, LIMIT, rate);
     }
 
+    /**
+     * This method is used by the other tests to simplify the operation of filtering the transactions history.
+     * 
+     * @return the list of transactions.
+     */
     private List<Transaction> history() {
         return card.getTransactionHistory(
             Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());

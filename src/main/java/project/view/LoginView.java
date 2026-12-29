@@ -10,7 +10,7 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
-import project.controller.MasterControllerInterface;
+import project.controller.LoginControllerInterface;
 import project.utility.DialogUtils;
 import project.utility.InputValidator;
 
@@ -26,31 +26,33 @@ public final class LoginView extends JFrame {
 
     private static final int FIELD_COLUMNS = 30;
 
-    private final transient MasterControllerInterface masterController;
+    private final transient LoginControllerInterface loginController;
 
     private final JTextField usernameField;
     private final JPasswordField passwordField;
     private final JButton loginButton;
+    private final JButton testButton;
 
     /**
      * This is the constructor for the LoginView.
      *
-     * @param masterController the masterController this class will use to verify the login.
+     * @param loginController the loginController this class will use to verify the login.
      */
-    public LoginView(final MasterControllerInterface masterController) {
+    public LoginView(final LoginControllerInterface loginController) {
         super("JWallet - Login");
 
         /* Input validation */
 
-        InputValidator.checkArgument(masterController, p -> true, "Master controller");
+        InputValidator.checkArgument(loginController, p -> true, "Master controller");
 
         /* Actual constructor */
 
-        this.masterController = masterController;
+        this.loginController = loginController;
 
         this.usernameField = DialogUtils.createTextField();
         this.passwordField = new JPasswordField(FIELD_COLUMNS);
         this.loginButton = new JButton("Login");
+        this.testButton = new JButton("Test with a new account");
 
         final JPanel formPanel = DialogUtils.createFormPanel();
         DialogUtils.addField(formPanel, "Username", this.usernameField, 0);
@@ -58,8 +60,10 @@ public final class LoginView extends JFrame {
 
         final JPanel buttonsPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         buttonsPanel.add(this.loginButton);
+        buttonsPanel.add(this.testButton);
 
         this.loginButton.addActionListener(event -> this.attemptLogin());
+        this.testButton.addActionListener(event -> this.testStart());
 
         this.setLayout(new BorderLayout());
         this.add(formPanel, BorderLayout.CENTER);
@@ -82,7 +86,7 @@ public final class LoginView extends JFrame {
         final String username = this.usernameField.getText().trim();
         final String password = new String(this.passwordField.getPassword());
 
-        if (this.masterController.login(username, password)) {
+        if (this.loginController.login(username, password)) {
             this.dispose();
         } else {
             JOptionPane.showMessageDialog(
@@ -92,6 +96,22 @@ public final class LoginView extends JFrame {
                 JOptionPane.ERROR_MESSAGE
             );
             this.passwordField.setText("");
+        }
+    }
+
+    /**
+     * This method is used to start the application with an empty memory to test the creation part of the application.
+     */
+    private void testStart() {
+        if (this.loginController.start()) {
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(
+                this,
+                "Internal error while starting the application",
+                "Login failed",
+                JOptionPane.ERROR_MESSAGE
+            );
         }
     }
 }

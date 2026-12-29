@@ -1,5 +1,6 @@
 package project.controller;
 
+/*import java.math.BigDecimal;*/
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -7,7 +8,7 @@ import java.util.List;
 import javax.swing.JFrame;
 
 import project.model.BankAccountImpl;
-import project.model.BankAccountInterface;
+/*import project.model.card.CreditCard;*/
 import project.model.card.DebitCard;
 import project.model.card.PrepaidCard;
 import project.view.BankAccountView;
@@ -21,27 +22,68 @@ import project.view.BankAccountView;
  */
 public class MasterControllerImpl implements MasterControllerInterface {
 
-    /** The username used to log-in during the tests. */
-    private static final String TEST_USERNAME = "user1";
-    /** The password used to log-in during the tests. */
-    private static final String TEST_PASSWORD = "password";
-
-    /** The number of years of validity of the cards created during the tests. */
-    private static final int CARD_VALIDITY_YEARS = 5;
     /** The width of the bank account window. */
     private static final int WINDOW_WIDTH = 900;
     /** The height of the bank account window. */
     private static final int WINDOW_HEIGHT = 600;
 
-    private DebitCard debitCard;
+    private static final String CARD_NUMBER_TEST = "1234123412341234";
+    private static final String USER_TEST = "User";
+    private static final String CVV_TEST = "123";
+    private static final String PIN_TEST = "12345";
+    private static final LocalDate EXPIRY_DATE_TEST = LocalDate.of(2030, 1, 1);
+    /*private static final BigDecimal CREDIT_LIMIT_TEST = new BigDecimal(10_000);*/
 
+    /*This field is just temporary until the controller for debitCard is made, at which point it should be
+    substituted by that field*/
+    private final DebitCard debitCard;
+
+    /*This field is just temporary until the controller for the prepaidCards is made, at which point it should be
+    substituted by that field*/
     private final List<PrepaidCard> prepaidCards;
+
+    /* this one is temporarily commented because we cannot use it yet
+    private final CreditCardControllerInterface creditCardController;*/
+    private final BankAccountControllerInterface bankAccountController;
 
     /**
      * This is the constructor for the master controller.
      */
     public MasterControllerImpl() {
+        /*this.creditCardController = new CreditCardControllerImpl(
+            new CreditCard(
+                CARD_NUMBER_TEST,
+                USER_TEST,
+                EXPIRY_DATE_TEST,
+                CVV_TEST,
+                PIN_TEST,
+                CREDIT_LIMIT_TEST,
+                BigDecimal.ONE
+            )
+        );*/
+        this.bankAccountController = new BankAccountControllerImpl(
+            new BankAccountImpl(
+                "IT00A0000000000000000000000",
+                USER_TEST
+            )
+        );
+        this.debitCard = new DebitCard(
+            CARD_NUMBER_TEST,
+            USER_TEST,
+            EXPIRY_DATE_TEST,
+            CVV_TEST,
+            PIN_TEST
+        );
         this.prepaidCards = new ArrayList<>();
+        this.prepaidCards.add(
+            new PrepaidCard(
+                CARD_NUMBER_TEST,
+                USER_TEST,
+                EXPIRY_DATE_TEST,
+                CVV_TEST,
+                PIN_TEST
+            )
+        );
     }
 
     /**
@@ -81,34 +123,42 @@ public class MasterControllerImpl implements MasterControllerInterface {
     }
 
     /**
-     * This method is the one responsible for verifying the login and, if correct,
-     * closing the LoginView and starting the BankAccountView, as well as constructing
-     * everything necessary for the application.
-     * 
-     * @param username the username to verify.
-     * @param password the password to verify.
-     * @return returns true if the username and password were correct and the application
-     *      started successfully, false otherwise.
+     * This method is used to open the bankAccountView.
+     * Similar methods will need to be created for every other view once they are created.
+     * These methods will also be used by the views to switch between them.
      */
     @Override
-    public boolean login(final String username, final String password) {
-        if (!TEST_USERNAME.equals(username) || !TEST_PASSWORD.equals(password)) {
-            return false;
-        }
-
-        final BankAccountInterface bankAccount = new BankAccountImpl("IT60X0542811101000000123456", "user");
-        this.debitCard = new DebitCard(
-            "4000123412341234",
-            "user",
-            LocalDate.now().plusYears(CARD_VALIDITY_YEARS),
-            "132",
-            "12345"
-        );
-        final BankAccountView view = new BankAccountView(this, new BankAccountControllerImpl(bankAccount));
+    public void openBankAccountView() {
+        final BankAccountView view = new BankAccountView(this, this.bankAccountController);
         view.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         view.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
         view.setLocationRelativeTo(null);
         view.setVisible(true);
-        return true;
     }
+
+    /*
+    @Override
+    public boolean login(final String username, final String password, final boolean test) {
+
+        if (test) {
+            final BankAccountInterface bankAccount = new BankAccountImpl("IT60X0542811101000000123456", "user");
+            this.debitCard = new DebitCard(
+                "4000123412341234",
+                "user",
+                LocalDate.now().plusYears(CARD_VALIDITY_YEARS),
+                "132",
+                "12345"
+            );
+            final BankAccountView view = new BankAccountView(this, new BankAccountControllerImpl(bankAccount));
+            view.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            view.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
+            view.setLocationRelativeTo(null);
+            view.setVisible(true);
+            return true;
+        } else if (!TEST_USERNAME.equals(username) || !TEST_PASSWORD.equals(password)) {
+            return true;
+        } else {
+            return false;
+        }
+    }*/
 }

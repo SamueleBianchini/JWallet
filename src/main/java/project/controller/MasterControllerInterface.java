@@ -39,14 +39,9 @@ public interface MasterControllerInterface {
     DebitCard getDebitCard();
 
     /**
-     * This method is the one responsible for verifying the login and, if correct,
-     * closing the LoginView and starting the BankAccountView, as well as constructing
-     * everything necessary for the application.
-     * 
-     * @param username the username to verify.
-     * @param password the password to verify.
-     * @return returns true if the username and password were correct and the application
-     *      started successfully, false otherwise.
+     * This method is used to open the bankAccountView.
+     * Similar methods will need to be created for every other view once they are created.
+     * These methods will also be used by the views to switch between them.
      */
-    boolean login(String username, String password);
+    void openBankAccountView();
 }
