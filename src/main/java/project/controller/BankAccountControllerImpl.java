@@ -263,7 +263,7 @@ public class BankAccountControllerImpl implements BankAccountControllerInterface
         final BigDecimal parsedAmount = this.amountParser(amount);
         final LocalDate parsedDate = this.dateParser(date);
         /* Method execution */
-        if (this.bankAccount.preAuthorize(parsedAmount.add(BigDecimal.ONE))) {
+        if (this.bankAccount.preAuthorize(parsedAmount)) {
             this.bankAccount.executeTransaction(new Transaction(
                 parsedAmount,
                 BigDecimal.ZERO,
@@ -292,12 +292,12 @@ public class BankAccountControllerImpl implements BankAccountControllerInterface
         InputValidator.checkArgument(amount, p -> !p.isBlank(), AMOUNT_ERROR_MESSAGE);
         InputValidator.checkArgument(date, p -> !p.isBlank(), DATE_ERROR_MESSAGE);
         InputValidator.checkArgument(interest, p -> !p.isBlank(), "Interest");
-        InputValidator.checkArgument(interest, p -> !p.isBlank(), "Card number");
+        InputValidator.checkArgument(cardNumber, p -> !p.isBlank(), "Card number");
         final BigDecimal parsedAmount = this.amountParser(amount);
         final BigDecimal parsedInterest = this.amountParser(interest);
         final LocalDate parsedDate = this.dateParser(date);
         /* Method execution */
-        if (this.bankAccount.preAuthorize(parsedAmount.add(BigDecimal.ONE))) {
+        if (this.bankAccount.preAuthorize(parsedAmount.add(parsedInterest))) {
             this.bankAccount.executeTransaction(new Transaction(
                 parsedAmount,
                 parsedInterest,
