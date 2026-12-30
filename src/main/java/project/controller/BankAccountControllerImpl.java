@@ -21,6 +21,7 @@ public class BankAccountControllerImpl implements BankAccountControllerInterface
 
     private static final String AMOUNT_ERROR_MESSAGE = "Amount";
     private static final String DATE_ERROR_MESSAGE = "Date";
+    private static final String NOT_ENOUGH_BALANCE_MESSAGE = "Not enough balance";
 
     private Optional<LocalDate> start;
     private Optional<LocalDate> finish;
@@ -241,7 +242,72 @@ public class BankAccountControllerImpl implements BankAccountControllerInterface
                 destination
             ));
         } else {
-            throw new IllegalArgumentException("Not enough balance");
+            throw new IllegalArgumentException(NOT_ENOUGH_BALANCE_MESSAGE);
+        }
+    }
+
+    /**
+     * This method is used to register a payment with the debit card.
+     * This type of operations will not have a fee attached.
+     * 
+     * @param amount the amount we want to transfer, not parsed yet.
+     * @param date the date on which the transfer occurs, not parsed yet.
+     * @param destination the destination of the wireTransfer.
+     */
+    @Override
+    public void debitCardPayment(final String amount, final String date, final String destination) {
+        /* Input validation */
+        InputValidator.checkArgument(amount, p -> !p.isBlank(), AMOUNT_ERROR_MESSAGE);
+        InputValidator.checkArgument(date, p -> !p.isBlank(), DATE_ERROR_MESSAGE);
+        InputValidator.checkArgument(destination, p -> !p.isBlank() && !p.equals(this.getCardHolder()), "Destination");
+        final BigDecimal parsedAmount = this.amountParser(amount);
+        final LocalDate parsedDate = this.dateParser(date);
+        /* Method execution */
+        if (this.bankAccount.preAuthorize(parsedAmount.add(BigDecimal.ONE))) {
+            this.bankAccount.executeTransaction(new Transaction(
+                parsedAmount,
+                BigDecimal.ZERO,
+                false,
+                parsedDate,
+                "Debit card payment",
+                destination
+            ));
+        } else {
+            throw new IllegalArgumentException(NOT_ENOUGH_BALANCE_MESSAGE);
+        }
+    }
+
+    /**
+     * This method is used to repay the debt gained via the credit card.
+     * In this operation the fee is the interest matured from the debt.
+     * 
+     * @param amount the amount we want to transfer, not parsed yet.
+     * @param date the date on which the transfer occurs, not parsed yet.
+     * @param interest the interest matured on the debt
+     * @param cardNumber the number of the card we need to repay.
+     */
+    @Override
+    public void creditCardDebtPayment(final String amount, final String date, final String interest, final String cardNumber) {
+        /* Input validation */
+        InputValidator.checkArgument(amount, p -> !p.isBlank(), AMOUNT_ERROR_MESSAGE);
+        InputValidator.checkArgument(date, p -> !p.isBlank(), DATE_ERROR_MESSAGE);
+        InputValidator.checkArgument(interest, p -> !p.isBlank(), "Interest");
+        InputValidator.checkArgument(interest, p -> !p.isBlank(), "Card number");
+        final BigDecimal parsedAmount = this.amountParser(amount);
+        final BigDecimal parsedInterest = this.amountParser(interest);
+        final LocalDate parsedDate = this.dateParser(date);
+        /* Method execution */
+        if (this.bankAccount.preAuthorize(parsedAmount.add(BigDecimal.ONE))) {
+            this.bankAccount.executeTransaction(new Transaction(
+                parsedAmount,
+                parsedInterest,
+                false,
+                parsedDate,
+                "Paying credit card debt",
+                cardNumber
+            ));
+        } else {
+            throw new IllegalArgumentException(NOT_ENOUGH_BALANCE_MESSAGE);
         }
     }
 
@@ -272,6 +338,8 @@ public class BankAccountControllerImpl implements BankAccountControllerInterface
                 "Recharging the prepaid card",
                 cardNumber
             ));
+        } else {
+            throw new IllegalArgumentException(NOT_ENOUGH_BALANCE_MESSAGE);
         }
     }
 

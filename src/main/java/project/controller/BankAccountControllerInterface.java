@@ -107,6 +107,27 @@ public interface BankAccountControllerInterface {
     void prepaidCharge(String amount, String date, String cardNumber);
 
     /**
+     * This method is used to register a payment with the debit card.
+     * This type of operations will not have a fee attached.
+     * 
+     * @param amount the amount we want to transfer, not parsed yet.
+     * @param date the date on which the transfer occurs, not parsed yet.
+     * @param destination the destination of the wireTransfer.
+     */
+    void debitCardPayment(String amount, String date, String destination);
+
+    /**
+     * This method is used to repay the debt gained via the credit card.
+     * In this operation the fee is the interest matured from the debt.
+     * 
+     * @param amount the amount we want to transfer, not parsed yet.
+     * @param date the date on which the transfer occurs, not parsed yet.
+     * @param interest the interest matured on the debt
+     * @param cardNumber the number of the card we need to repay.
+     */
+    void creditCardDebtPayment(String amount, String date, String interest, String cardNumber);
+
+    /**
      * This method is used to parse the string in a field to get its represented BigDecimal.
      * 
      * @param amount the string to parse.
